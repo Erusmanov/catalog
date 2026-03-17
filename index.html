@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Каталог — Сад и Дом</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --sage: #8fae8b;
+  --sage-light: #e9f0e8;
+  --sage-dark: #5e8a5a;
+  --sage-deep: #3d6b39;
+  --warm: #b8977e;
+  --warm-light: #f5efe9;
+  --cream: #faf8f5;
+  --cream-dark: #f0ece6;
+  --white: #ffffff;
+  --text: #3a3a3a;
+  --text-soft: #8a8780;
+  --text-muted: #b0ada6;
+  --rose: #c48b7f;
+  --rose-light: #faf0ee;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.04);
+  --shadow: 0 4px 20px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.08);
+  --shadow-hover: 0 12px 40px rgba(0,0,0,0.1);
+  --radius: 16px;
+  --radius-lg: 24px;
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-family: 'Nunito', -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--cream);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ============ ШРИФТ ЗАГОЛОВКОВ ============ */
+h1, h2, h3, .card-name, .card-price {
+  font-family: 'Cormorant Garamond', 'Georgia', serif;
+}
+
+/* ============ ШАПКА ============ */
+header {
+  background: linear-gradient(160deg, #8fae8b 0%, #6d9b6a 50%, #5e8a5a 100%);
+  color: var(--white);
+  padding: 18px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+header::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.04), transparent);
+  pointer-events: none;
+}
+
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+header h1 .icon { font-size: 28px; }
+
+/* ============ КНОПКИ ============ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+  min-height: 44px;
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.1), transparent);
+  pointer-events: none;
+}
+
+.btn:active { transform: scale(0.96); }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--sage), var(--sage-dark));
+  color: var(--white);
+  box-shadow: 0 2px 12px rgba(94,138,90,0.25);
+}
+.btn-primary:hover { box-shadow: 0 4px 20px rgba(94,138,90,0.35); }
+
+.btn-header {
+  background: rgba(255,255,255,0.15);
+  color: var(--white);
+  border: 1.5px solid rgba(255,255,255,0.35);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.btn-header:hover { background: rgba(255,255,255,0.25); }
+
+.btn-danger {
+  background: linear-gradient(135deg, var(--rose), #b07268);
+  color: var(--white);
+  box-shadow: 0 2px 12px rgba(196,139,127,0.25);
+}
+.btn-danger:hover { box-shadow: 0 4px 20px rgba(196,139,127,0.35); }
+
+.btn-outline {
+  background: var(--white);
+  color: var(--sage-dark);
+  border: 1.5px solid var(--sage-light);
+}
+.btn-outline:hover { background: var(--sage-light); border-color: var(--sage); }
+
+.btn-ghost {
+  background: var(--cream-dark);
+  color: var(--text-soft);
+  border: 1.5px solid transparent;
+}
+.btn-ghost:hover { background: #e8e4dd; }
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 14px;
+  min-height: 38px;
+  border-radius: 12px;
+}
+
+/* ============ ПАНЕЛЬ ПОИСКА И ФИЛЬТРОВ ============ */
+.toolbar {
+  max-width: 960px;
+  margin: 24px auto 16px;
+  padding: 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 180px;
+  position: relative;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 13px 18px 13px 46px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  border: 1.5px solid var(--cream-dark);
+  border-radius: var(--radius);
+  outline: none;
+  background: var(--white);
+  color: var(--text);
+  transition: all var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.search-box input:focus {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px rgba(143,174,139,0.15);
+}
+
+.search-box input::placeholder { color: var(--text-muted); }
+
+.search-box .search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: var(--text-muted);
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--white);
+  padding: 4px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border: 1.5px solid var(--cream-dark);
+}
+
+.filter-tab {
+  padding: 10px 18px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.filter-tab:hover { color: var(--sage-dark); background: var(--sage-light); }
+.filter-tab.active {
+  background: var(--sage);
+  color: var(--white);
+  box-shadow: 0 2px 8px rgba(143,174,139,0.3);
+}
+
+/* ============ ИНФОРМАЦИЯ ============ */
+.info-bar {
+  max-width: 960px;
+  margin: 0 auto 8px;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* ============ АДМИН-ПАНЕЛЬ ============ */
+.admin-bar {
+  max-width: 960px;
+  margin: 0 auto 12px;
+  padding: 0 20px;
+  display: none;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.admin-bar.active { display: flex; }
+
+/* ============ СЕТКА КАРТОЧЕК ============ */
+.catalog {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 8px 20px 100px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+/* ============ КАРТОЧКА ТОВАРА ============ */
+.card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: all var(--transition);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(0,0,0,0.03);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card-image {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg, var(--sage-light) 0%, var(--cream-dark) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.card:hover .card-image img { transform: scale(1.05); }
+
+.card-image .placeholder {
+  font-size: 56px;
+  opacity: 0.25;
+}
+
+.card-body {
+  padding: 18px 20px 22px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-category {
+  display: inline-block;
+  padding: 4px 14px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  width: fit-content;
+}
+
+.cat-sad {
+  background: var(--sage-light);
+  color: var(--sage-dark);
+}
+
+.cat-dom {
+  background: var(--warm-light);
+  color: var(--warm);
+}
+
+.card-name {
+  font-size: 22px;
+  font-weight: 600;
+  font-style: italic;
+  margin-bottom: 6px;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.card-price {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--sage-deep);
+  margin-top: auto;
+  padding-top: 10px;
+  letter-spacing: 0.3px;
+}
+
+.card-price span {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-muted);
+  font-style: normal;
+  font-family: 'Nunito', sans-serif;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  padding: 14px 20px 18px;
+  border-top: 1px solid var(--cream-dark);
+}
+
+.card-actions .btn { flex: 1; justify-content: center; }
+
+/* ============ МОДАЛЬНЫЕ ОКНА ============ */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(58,58,58,0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 200;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+.modal-overlay.active { display: flex; }
+
+.modal {
+  background: var(--white);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 520px;
+  max-height: 92vh;
+  overflow-y: auto;
+  animation: modalSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalSlideUp {
+  from { opacity: 0; transform: translateY(100%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-handle {
+  width: 36px;
+  height: 4px;
+  background: var(--cream-dark);
+  border-radius: 4px;
+  margin: 12px auto 0;
+}
+
+.modal-header {
+  padding: 16px 24px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-header h2 {
+  font-size: 24px;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-close {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: var(--cream);
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-soft);
+  transition: all var(--transition);
+}
+
+.modal-close:hover { background: var(--cream-dark); color: var(--text); }
+
+.modal-body { padding: 8px 24px 16px; }
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+  color: var(--text-soft);
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 14px 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  border: 1.5px solid var(--cream-dark);
+  border-radius: var(--radius);
+  outline: none;
+  background: var(--cream);
+  color: var(--text);
+  transition: all var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--sage);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(143,174,139,0.12);
+}
+
+.form-group select { cursor: pointer; }
+
+.file-upload { position: relative; }
+
+.file-upload input[type="file"] {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  top: 0; left: 0;
+}
+
+.file-upload-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 22px;
+  border: 2px dashed var(--cream-dark);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-size: 15px;
+  cursor: pointer;
+  transition: all var(--transition);
+  background: var(--cream);
+}
+
+.file-upload-label:hover {
+  border-color: var(--sage);
+  color: var(--sage-dark);
+  background: var(--sage-light);
+}
+
+.file-upload-label.has-file {
+  border-color: var(--sage);
+  color: var(--sage-dark);
+  border-style: solid;
+  background: var(--sage-light);
+}
+
+.image-preview {
+  margin-top: 12px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  max-height: 180px;
+  display: none;
+}
+
+.image-preview img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.image-preview.active { display: block; }
+
+.modal-footer {
+  padding: 12px 24px 28px;
+  display: flex;
+  gap: 10px;
+}
+
+.modal-footer .btn { flex: 1; justify-content: center; }
+
+/* ============ ПУСТОЕ СОСТОЯНИЕ ============ */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.empty-state .icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  opacity: 0.35;
+}
+
+.empty-state h3 {
+  font-size: 24px;
+  font-style: italic;
+  margin-bottom: 8px;
+  color: var(--text-soft);
+}
+
+.empty-state p { font-size: 15px; }
+
+/* ============ ВХОД ============ */
+.login-modal .lock-icon {
+  font-size: 44px;
+  margin-bottom: 12px;
+  opacity: 0.6;
+}
+
+.login-error {
+  color: var(--rose);
+  font-size: 14px;
+  margin-top: 10px;
+  display: none;
+  font-style: italic;
+}
+
+.login-error.active { display: block; }
+
+/* ============ УВЕДОМЛЕНИЯ ============ */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  padding: 14px 28px;
+  border-radius: var(--radius);
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--white);
+  z-index: 300;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--shadow-lg);
+}
+
+.toast.active { transform: translateX(-50%) translateY(0); }
+.toast.success { background: linear-gradient(135deg, var(--sage), var(--sage-dark)); }
+.toast.error { background: linear-gradient(135deg, var(--rose), #b07268); }
+
+/* ============ АДАПТИВНОСТЬ ============ */
+@media (max-width: 600px) {
+  header h1 { font-size: 22px; }
+  .btn { padding: 10px 16px; font-size: 14px; }
+  .toolbar { padding: 0 16px; margin-top: 20px; }
+  .catalog {
+    padding: 8px 16px 100px;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+  .card-image { height: 140px; }
+  .card-body { padding: 12px 14px 16px; }
+  .card-name { font-size: 17px; }
+  .card-price { font-size: 20px; }
+  .card-category { font-size: 10px; padding: 3px 10px; }
+  .info-bar { padding: 0 16px; }
+  .admin-bar { padding: 0 16px; }
+  .modal-body { padding: 8px 20px 16px; }
+  .modal-footer { padding: 12px 20px 28px; }
+  .card-actions { padding: 10px 14px 14px; }
+}
+
+@media (min-width: 601px) {
+  .modal-overlay { align-items: center; padding: 20px; }
+  .modal { border-radius: var(--radius-lg); }
+}
+
+/* ============ СКРОЛЛБАР ============ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--cream-dark); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ============ ПЛАВНОЕ ПОЯВЛЕНИЕ ============ */
+.card { animation: fadeInUp 0.5s ease both; }
+.card:nth-child(1) { animation-delay: 0.02s; }
+.card:nth-child(2) { animation-delay: 0.06s; }
+.card:nth-child(3) { animation-delay: 0.1s; }
+.card:nth-child(4) { animation-delay: 0.14s; }
+.card:nth-child(5) { animation-delay: 0.18s; }
+.card:nth-child(6) { animation-delay: 0.22s; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- ====== ШАПКА ====== -->
+<header>
+  <div class="header-inner">
+    <h1><span class="icon">&#127807;</span> Сад и Дом</h1>
+    <button class="btn btn-header" id="btnAdmin" onclick="toggleAdmin()">
+      &#128274; Управление
+    </button>
+  </div>
+</header>
+
+<!-- ====== ПАНЕЛЬ ПОИСКА И ФИЛЬТРОВ ====== -->
+<div class="toolbar">
+  <div class="search-box">
+    <span class="search-icon">&#128269;</span>
+    <input type="text" id="searchInput" placeholder="Найти товар..." oninput="renderCatalog()">
+  </div>
+  <div class="filter-tabs">
+    <button class="filter-tab active" data-filter="all" onclick="setFilter('all', this)">Все</button>
+    <button class="filter-tab" data-filter="sad" onclick="setFilter('sad', this)">&#127807; Сад</button>
+    <button class="filter-tab" data-filter="dom" onclick="setFilter('dom', this)">&#127968; Дом</button>
+  </div>
+</div>
+
+<!-- ====== ИНФО-СТРОКА ====== -->
+<div class="info-bar">
+  <span id="countInfo"></span>
+</div>
+
+<!-- ====== АДМИН-ПАНЕЛЬ ====== -->
+<div class="admin-bar" id="adminActions">
+  <button class="btn btn-primary btn-sm" onclick="openProductModal()">&#10010; Добавить товар</button>
+  <button class="btn btn-ghost btn-sm" onclick="exportData()">&#128190; Сохранить копию</button>
+  <button class="btn btn-ghost btn-sm" onclick="document.getElementById('importFile').click()">&#128194; Загрузить копию</button>
+  <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+  <button class="btn btn-outline btn-sm" onclick="logoutAdmin()">&#128275; Выйти</button>
+</div>
+
+<!-- ====== КАТАЛОГ ====== -->
+<div class="catalog" id="catalog"></div>
+
+<!-- ====== МОДАЛКА — ВХОД ====== -->
+<div class="modal-overlay login-modal" id="loginModal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <h2>&#128274; Вход</h2>
+      <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+    </div>
+    <div class="modal-body" style="text-align:center">
+      <div class="lock-icon">&#128272;</div>
+      <div class="form-group">
+        <label for="passwordInput">Пароль</label>
+        <input type="password" id="passwordInput" placeholder="Введите пароль" onkeydown="if(event.key==='Enter') loginAdmin()">
+      </div>
+      <div class="login-error" id="loginError">Неверный пароль. Попробуйте снова.</div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('loginModal')">Отмена</button>
+      <button class="btn btn-primary" onclick="loginAdmin()">Войти</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== МОДАЛКА — ТОВАР ====== -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <h2 id="productModalTitle">&#10010; Новый товар</h2>
+      <button class="modal-close" onclick="closeModal('productModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="editProductId">
+      <div class="form-group">
+        <label for="prodName">Название</label>
+        <input type="text" id="prodName" placeholder="Например: Лопата садовая">
+      </div>
+      <div class="form-group">
+        <label for="prodPrice">Цена (руб.)</label>
+        <input type="number" id="prodPrice" placeholder="0" min="0" step="1">
+      </div>
+      <div class="form-group">
+        <label for="prodCategory">Категория</label>
+        <select id="prodCategory">
+          <option value="sad">&#127807; Сад</option>
+          <option value="dom">&#127968; Дом</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Фото</label>
+        <div class="file-upload">
+          <div class="file-upload-label" id="fileLabel">
+            &#128247; Нажмите, чтобы выбрать фото
+          </div>
+          <input type="file" id="prodImage" accept="image/*" onchange="previewImage(event)">
+        </div>
+        <div class="image-preview" id="imagePreview">
+          <img id="previewImg" src="" alt="Предпросмотр">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('productModal')">Отмена</button>
+      <button class="btn btn-primary" onclick="saveProduct()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== МОДАЛКА — УДАЛЕНИЕ ====== -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <h2>Удалить товар?</h2>
+      <button class="modal-close" onclick="closeModal('deleteModal')">&times;</button>
+    </div>
+    <div class="modal-body" style="text-align:center; padding-top:0">
+      <p style="font-size:16px; color:var(--text-soft); margin-bottom:6px">Это действие нельзя отменить</p>
+      <p style="font-size:22px; font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600" id="deleteProductName"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('deleteModal')">Отмена</button>
+      <button class="btn btn-danger" onclick="confirmDelete()">Удалить</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== УВЕДОМЛЕНИЕ ====== -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================
+// TELEGRAM WEBAPP
+// ============================================
+
+const tg = window.Telegram && window.Telegram.WebApp;
+
+if (tg) {
+  tg.ready();
+  tg.expand();
+  tg.enableClosingConfirmation();
+
+  // Адаптация цветов под тему Telegram
+  if (tg.themeParams && tg.themeParams.bg_color) {
+    document.documentElement.style.setProperty('--cream', tg.themeParams.bg_color);
+  }
+  if (tg.themeParams && tg.themeParams.secondary_bg_color) {
+    document.documentElement.style.setProperty('--cream-dark', tg.themeParams.secondary_bg_color);
+  }
+}
+
+// ============================================
+// ДАННЫЕ И СОСТОЯНИЕ
+// ============================================
+
+const PASS_HASH = '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9';
+
+let products = [];
+let isAdmin = false;
+let currentFilter = 'all';
+let deleteTargetId = null;
+let currentImageBase64 = '';
+
+// ============================================
+// ИНИЦИАЛИЗАЦИЯ
+// ============================================
+
+function init() {
+  loadProducts();
+  renderCatalog();
+}
+
+function loadProducts() {
+  try {
+    const data = localStorage.getItem('catalog_products');
+    products = data ? JSON.parse(data) : [];
+  } catch (e) {
+    products = [];
+  }
+}
+
+function saveProducts() {
+  localStorage.setItem('catalog_products', JSON.stringify(products));
+}
+
+// ============================================
+// РЕНДЕРИНГ
+// ============================================
+
+function renderCatalog() {
+  const container = document.getElementById('catalog');
+  const search = document.getElementById('searchInput').value.toLowerCase().trim();
+
+  let filtered = products.filter(p => {
+    const matchFilter = currentFilter === 'all' || p.category === currentFilter;
+    const matchSearch = !search || p.name.toLowerCase().includes(search);
+    return matchFilter && matchSearch;
+  });
+
+  filtered.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+
+  document.getElementById('countInfo').textContent =
+    filtered.length + ' из ' + products.length + ' товаров';
+
+  if (filtered.length === 0) {
+    container.innerHTML =
+      '<div class="empty-state">' +
+        '<div class="icon">&#127807;</div>' +
+        '<h3>' + (products.length === 0 ? 'Каталог пуст' : 'Ничего не найдено') + '</h3>' +
+        '<p>' + (products.length === 0
+          ? (isAdmin ? 'Нажмите «Добавить товар»' : 'Товары скоро появятся')
+          : 'Попробуйте изменить запрос') + '</p>' +
+      '</div>';
+    return;
+  }
+
+  let html = '';
+  for (const p of filtered) {
+    const catClass = p.category === 'sad' ? 'cat-sad' : 'cat-dom';
+    const catLabel = p.category === 'sad' ? '&#127807; Сад' : '&#127968; Дом';
+
+    html += '<div class="card">';
+
+    html += '<div class="card-image">';
+    if (p.image) {
+      html += '<img src="' + p.image + '" alt="' + escapeHtml(p.name) + '" loading="lazy">';
+    } else {
+      html += '<div class="placeholder">&#127807;</div>';
+    }
+    html += '</div>';
+
+    html += '<div class="card-body">';
+    html += '<span class="card-category ' + catClass + '">' + catLabel + '</span>';
+    html += '<div class="card-name">' + escapeHtml(p.name) + '</div>';
+    html += '<div class="card-price">' + formatPrice(p.price) + ' <span>&#8381;</span></div>';
+    html += '</div>';
+
+    if (isAdmin) {
+      html += '<div class="card-actions">';
+      html += '<button class="btn btn-outline btn-sm" onclick="editProduct(\'' + p.id + '\')">&#9998; Изменить</button>';
+      html += '<button class="btn btn-danger btn-sm" onclick="deleteProduct(\'' + p.id + '\')">Удалить</button>';
+      html += '</div>';
+    }
+
+    html += '</div>';
+  }
+
+  container.innerHTML = html;
+}
+
+// ============================================
+// ФИЛЬТРЫ
+// ============================================
+
+function setFilter(filter, btn) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderCatalog();
+}
+
+// ============================================
+// АВТОРИЗАЦИЯ
+// ============================================
+
+function toggleAdmin() {
+  if (isAdmin) {
+    logoutAdmin();
+  } else {
+    openModal('loginModal');
+    document.getElementById('passwordInput').value = '';
+    document.getElementById('loginError').classList.remove('active');
+    setTimeout(() => document.getElementById('passwordInput').focus(), 300);
+  }
+}
+
+async function loginAdmin() {
+  const pass = document.getElementById('passwordInput').value;
+  const hash = await sha256(pass);
+
+  if (hash === PASS_HASH) {
+    isAdmin = true;
+    closeModal('loginModal');
+    document.getElementById('btnAdmin').innerHTML = '&#128275; Управление';
+    document.getElementById('adminActions').classList.add('active');
+    renderCatalog();
+    showToast('Режим управления', 'success');
+  } else {
+    document.getElementById('loginError').classList.add('active');
+  }
+}
+
+function logoutAdmin() {
+  isAdmin = false;
+  document.getElementById('btnAdmin').innerHTML = '&#128274; Управление';
+  document.getElementById('adminActions').classList.remove('active');
+  renderCatalog();
+  showToast('Вы вышли', 'success');
+}
+
+// ============================================
+// ТОВАРЫ
+// ============================================
+
+function openProductModal(product) {
+  document.getElementById('editProductId').value = product ? product.id : '';
+  document.getElementById('prodName').value = product ? product.name : '';
+  document.getElementById('prodPrice').value = product ? product.price : '';
+  document.getElementById('prodCategory').value = product ? product.category : 'sad';
+  document.getElementById('productModalTitle').innerHTML = product
+    ? '&#9998; Редактировать'
+    : '&#10010; Новый товар';
+
+  currentImageBase64 = product ? (product.image || '') : '';
+
+  const preview = document.getElementById('imagePreview');
+  const previewImg = document.getElementById('previewImg');
+  const fileLabel = document.getElementById('fileLabel');
+
+  if (currentImageBase64) {
+    previewImg.src = currentImageBase64;
+    preview.classList.add('active');
+    fileLabel.innerHTML = '&#128247; Нажмите, чтобы заменить фото';
+    fileLabel.classList.add('has-file');
+  } else {
+    preview.classList.remove('active');
+    fileLabel.innerHTML = '&#128247; Нажмите, чтобы выбрать фото';
+    fileLabel.classList.remove('has-file');
+  }
+
+  document.getElementById('prodImage').value = '';
+  openModal('productModal');
+  setTimeout(() => document.getElementById('prodName').focus(), 300);
+}
+
+function previewImage(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const fileLabel = document.getElementById('fileLabel');
+
+  if (file.size > 2 * 1024 * 1024) {
+    showToast('Максимум 2 МБ', 'error');
+    event.target.value = '';
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    currentImageBase64 = e.target.result;
+    document.getElementById('previewImg').src = currentImageBase64;
+    document.getElementById('imagePreview').classList.add('active');
+    fileLabel.innerHTML = '&#128247; ' + escapeHtml(file.name);
+    fileLabel.classList.add('has-file');
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveProduct() {
+  const name = document.getElementById('prodName').value.trim();
+  const price = document.getElementById('prodPrice').value;
+  const category = document.getElementById('prodCategory').value;
+  const editId = document.getElementById('editProductId').value;
+
+  if (!name) {
+    showToast('Введите название', 'error');
+    document.getElementById('prodName').focus();
+    return;
+  }
+
+  if (!price || Number(price) < 0) {
+    showToast('Введите цену', 'error');
+    document.getElementById('prodPrice').focus();
+    return;
+  }
+
+  if (editId) {
+    const idx = products.findIndex(p => p.id === editId);
+    if (idx !== -1) {
+      products[idx].name = name;
+      products[idx].price = Number(price);
+      products[idx].category = category;
+      if (currentImageBase64) products[idx].image = currentImageBase64;
+      saveProducts();
+      showToast('Сохранено', 'success');
+    }
+  } else {
+    if (products.length >= 100) {
+      showToast('Лимит: 100 товаров', 'error');
+      return;
+    }
+    products.push({
+      id: generateId(),
+      name: name,
+      price: Number(price),
+      category: category,
+      image: currentImageBase64,
+      createdAt: new Date().toISOString()
+    });
+    saveProducts();
+    showToast('Товар добавлен', 'success');
+  }
+
+  closeModal('productModal');
+  renderCatalog();
+}
+
+function editProduct(id) {
+  const product = products.find(p => p.id === id);
+  if (product) openProductModal(product);
+}
+
+function deleteProduct(id) {
+  deleteTargetId = id;
+  const product = products.find(p => p.id === id);
+  document.getElementById('deleteProductName').textContent = product ? product.name : '';
+  openModal('deleteModal');
+}
+
+function confirmDelete() {
+  products = products.filter(p => p.id !== deleteTargetId);
+  saveProducts();
+  closeModal('deleteModal');
+  renderCatalog();
+  showToast('Удалено', 'success');
+  deleteTargetId = null;
+}
+
+// ============================================
+// ЭКСПОРТ / ИМПОРТ
+// ============================================
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(products, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'catalog_' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Копия сохранена', 'success');
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!Array.isArray(data)) throw new Error('not array');
+      for (const item of data) {
+        if (!item.name || typeof item.price !== 'number') throw new Error('invalid');
+      }
+      products = data;
+      saveProducts();
+      renderCatalog();
+      showToast('Загружено: ' + products.length + ' товаров', 'success');
+    } catch (err) {
+      showToast('Неверный формат файла', 'error');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+// ============================================
+// МОДАЛЬНЫЕ ОКНА
+// ============================================
+
+function openModal(id) {
+  document.getElementById(id).classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('click', function(e) {
+  if (e.target.classList.contains('modal-overlay') && e.target.classList.contains('active')) {
+    e.target.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+    document.body.style.overflow = '';
+  }
+});
+
+// ============================================
+// УВЕДОМЛЕНИЯ
+// ============================================
+
+function showToast(message, type) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.className = 'toast ' + type + ' active';
+  setTimeout(() => toast.classList.remove('active'), 2200);
+}
+
+// ============================================
+// УТИЛИТЫ
+// ============================================
+
+function generateId() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function formatPrice(num) {
+  return Number(num).toLocaleString('ru-RU');
+}
+
+async function sha256(str) {
+  const encoder = new TextEncoder();
+  const data = encoder.encode(str);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// ============================================
+// СТАРТ
+// ============================================
+init();
+</script>
+</body>
+</html>
